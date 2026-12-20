@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://nexora-production.deoanuj5.workers.dev/sitemap.xml

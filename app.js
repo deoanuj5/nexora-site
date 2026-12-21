@@ -15,7 +15,7 @@ function render(){
  const q=(search?.value||"").toLowerCase();
  const list=articles.filter(a=>(active==="All"||a.category===active)&&`${a.title} ${a.desc} ${a.category}`.toLowerCase().includes(q));
  if(!grid)return;
- grid.innerHTML=list.length?list.map(a=>`<article class="card"><span class="tag">${a.category}</span><h3>${a.title}</h3><p>${a.desc}</p><span class="meta">${a.time} · NEXORA EDITORIAL</span><a class="read" href="${a.url}">Read guide ↗</a></article>`).join(""):`<div class="empty">No guides match that search. Try another keyword.</div>`;
+ grid.innerHTML=list.length?list.map(a=>`<article class="card"><span class="tag">${a.category}</span><h3>${a.title}</h3><p>${a.desc}</p><span class="meta">${a.time} · FUTURE AI GLOBE EDITORIAL</span><a class="read" href="${a.url}">Read guide ↗</a></article>`).join(""):`<div class="empty">No guides match that search. Try another keyword.</div>`;
 }
 if(search)search.addEventListener("input",render);
 filters.forEach(b=>b.addEventListener("click",()=>{active=b.dataset.category;filters.forEach(x=>x.classList.toggle("active",x===b));render()}));

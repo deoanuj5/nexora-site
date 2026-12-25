@@ -4,7 +4,13 @@ on:
   push:
     branches:
       - ai-manager-foundation
+    paths-ignore:
+      - "AI-MANAGER/drafts/**"
   workflow_dispatch:
+
+concurrency:
+  group: future-ai-globe-editorial-manager
+  cancel-in-progress: true
 
 permissions:
   contents: write

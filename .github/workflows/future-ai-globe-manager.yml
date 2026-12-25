@@ -10,7 +10,7 @@ on:
 
 concurrency:
   group: future-ai-globe-editorial-manager
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -46,4 +46,6 @@ jobs:
             exit 0
           fi
           git commit -m "Create AI editorial draft"
+          # Rebase on the latest development branch to avoid non-fast-forward pushes.
+          git pull --rebase origin "$GITHUB_REF_NAME"
           git push

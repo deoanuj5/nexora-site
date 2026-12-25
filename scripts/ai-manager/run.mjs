@@ -123,7 +123,7 @@ await fs.writeFile(outPath, JSON.stringify({
   ...article,
   slug: safeSlug,
   category: topic.category,
-  sources: sources.map(({ url, finalUrl, status, title, note }) => ({ url, finalUrl, status, title, note })),
+  sources: sources.map(({ url, finalUrl, status, title, text, note }) => ({ url, finalUrl, status, title, excerpt: String(text || "").slice(0, 5000), note })),
   qualityReview,
   seoReview,
   publicationApproval,

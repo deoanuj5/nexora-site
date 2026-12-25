@@ -7,6 +7,46 @@
         "https://www.nist.gov/itl/ai-risk-management-framework",
         "https://www.ftc.gov/business-guidance"
       ]
+    },
+    {
+      "topic": "A practical guide to protecting business data when using generative AI",
+      "category": "AI Safety",
+      "sourceUrls": [
+        "https://www.nist.gov/itl/ai-risk-management-framework",
+        "https://www.ftc.gov/business-guidance"
+      ]
+    },
+    {
+      "topic": "How small teams can build a useful cybersecurity routine",
+      "category": "Cybersecurity",
+      "sourceUrls": [
+        "https://www.cisa.gov/secure-our-world",
+        "https://www.ftc.gov/business-guidance"
+      ]
+    },
+    {
+      "topic": "What businesses should check before adopting cloud software",
+      "category": "Cloud Computing",
+      "sourceUrls": [
+        "https://www.nist.gov/publications",
+        "https://www.ftc.gov/business-guidance"
+      ]
+    },
+    {
+      "topic": "A beginner-friendly guide to responsible AI adoption at work",
+      "category": "AI Tools",
+      "sourceUrls": [
+        "https://www.nist.gov/itl/ai-risk-management-framework",
+        "https://www.oecd.org/en/topics/sub-issues/ai-principles.html"
+      ]
+    },
+    {
+      "topic": "How to assess privacy and security claims from software vendors",
+      "category": "Digital Security",
+      "sourceUrls": [
+        "https://www.ftc.gov/business-guidance",
+        "https://www.cisa.gov/secure-our-world"
+      ]
     }
   ]
 }

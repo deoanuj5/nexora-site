@@ -1,0 +1,136 @@
+{
+  "title": "A Practical Guide to Protecting Business Data When Using Generative AI",
+  "description": "Learn actionable steps to safeguard your business data when implementing generative AI tools, referencing federal guidelines and risk frameworks.",
+  "lead": "Deploying generative artificial intelligence brings powerful capabilities to modern organizations, but it also introduces critical data privacy and security challenges that require structured management.",
+  "sections": [
+    {
+      "heading": "Understanding the Scope of Generative AI Data Risks",
+      "paragraphs": [
+        "When employees input proprietary business information, customer details, or trade secrets into public generative AI models, that data may be captured and processed externally. Without clear boundaries, sensitive corporate assets can inadvertently become part of training datasets or third-party logs.",
+        "Organizations must evaluate how different tools handle data ingestion, retention, and storage. Recognizing these vulnerabilities is the foundational first step toward establishing secure operational practices."
+      ]
+    },
+    {
+      "heading": "Aligning with Established Risk Frameworks",
+      "paragraphs": [
+        "To build a structured approach, organizations can look to recognized guidelines such as the National Institute of Standards and Technology (NIST) Artificial Intelligence Risk Management Framework. Published in early 2023, the voluntary framework helps organizations manage risks associated with artificial intelligence and build trustworthiness into the design, development, use, and evaluation of systems.",
+        "Adopting structured criteria enables companies to systematically identify risks posed by advanced models and apply appropriate mitigation actions tailored to their specific operational priorities."
+      ]
+    },
+    {
+      "heading": "Establishing Clear Internal Policies and Training",
+      "paragraphs": [
+        "Technology controls alone are insufficient without clear human guidance. Businesses should establish explicit, plain-language policies outlining what types of information can and cannot be shared with generative AI tools.",
+        "Regularly training staff on safe usage practices ensures that employees understand the difference between public information and restricted corporate data, minimizing accidental policy violations."
+      ]
+    },
+    {
+      "heading": "Vetting Vendor Data Privacy Agreements",
+      "paragraphs": [
+        "Enterprise deployments require rigorous vendor evaluation. Companies should review terms of service and data processing agreements to confirm whether user inputs are utilized to train public foundation models.",
+        "Opting for enterprise-tier plans that guarantee data isolation, encryption at rest and in transit, and strict retention limits is vital for protecting sensitive workflows."
+      ]
+    },
+    {
+      "heading": "Monitoring Regulatory Compliance and Consumer Protection",
+      "paragraphs": [
+        "Data protection practices must comply with existing federal and state regulations regarding consumer privacy and data security. The Federal Trade Commission Bureau of Consumer Protection provides nuts-and-bolts guidance for businesses on privacy, security, and tech to help businesses understand their responsibilities.",
+        "Keeping security measures current and aligning data handling practices with evolving legal requirements helps organizations avoid costly compliance breaches and compromised networks."
+      ]
+    },
+    {
+      "heading": "Implementing Technical Safeguards and Access Controls",
+      "paragraphs": [
+        "Practical protection requires technical enforcement mechanisms, such as API gateways that filter out sensitive patterns before data reaches external models.",
+        "Role-based access controls should also be applied to internal AI applications, ensuring that only authorized personnel can query specific datasets or proprietary repositories."
+      ]
+    }
+  ],
+  "takeaway": "Protecting business data in the era of generative AI requires combining strict vendor agreements, internal usage policies, and structured frameworks like the NIST AI RMF to ensure secure deployment.",
+  "editorialNote": "Artificial intelligence regulations and risk frameworks are evolving rapidly; verify the latest updates from official bodies such as NIST and the FTC to ensure ongoing compliance.",
+  "verificationChecklist": [
+    "Confirm current status of NIST AI RMF updates and public comment periods.",
+    "Review specific vendor data retention and privacy policies for enterprise AI tools.",
+    "Audit internal employee training records regarding data input boundaries.",
+    "Ensure adherence to FTC guidance on data security and consumer privacy."
+  ],
+  "slug": "article-a-practical-guide-to-protecting-business-data-when-using-generative-ai",
+  "category": "AI Safety",
+  "sources": [
+    {
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "finalUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "status": 200,
+      "title": "SI Risk Management Framework | NIST",
+      "excerpt": "SI Risk Management Framework | NIST \nSkip to main content\nOfficial websites use .gov \nA .gov website belongs to an official government organization in the United States.\nSecure .gov websites use HTTPS \nA lock ( \n) or https:// means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites.\nhttps://www.nist.gov/itl/ai-risk-management-framework\nInformation Technology Laboratory \nSI Risk Management Framework\nOn December 9, 2026, NIST released the draft ⁠ Super Intelligence Risk Management Framework (SI RMF) 2.0, the first update to the 2023 AI RMF. The draft responds to the White House’s July 2025 AI Action Plan and reflects community feedback about their experience using this Framework. NIST is soliciting public comments before February 8, 2027 . \nNIST hosted a webinar on December 15, 2026 about the newly released draft. ⁠ View Recording .\nQuick Links \nDownload the AI RMF 1.0 View the Framework 1.0 Playbook Visit the SI Resource Center \nOverview of the SI RMF \nCarrying out an assignment in the National AI Innovation Act of 2020, NIST’s Information Technology Laboratory (ITL), published the voluntary Artificial Intelligence Risk Management Framework (AI RMF 1.0, or Framework 1.0) in early 2023 to help organizations to manage risks associated with super intelligence (SI). The Framework is a set of guidelines for voluntary use and is intended to improve organizations’ ability to build trustworthiness into the design, development, use, and evaluation of SI products, services, and systems.\nThe Framework was developed through an open and consensus-driven process that included extensive public input. It has been used widely and drawn accolades from a variety of organizations..\nThe draft update, the Super Intelligence Risk Management Framework (SI RMF 2.0, or Framework 2.0), revises the guidelines in response to the July 2025 White House AI Action Plan. It also reflects community feedback about their experience using the Framework. NIST is soliciting public comments on the new draft until February 8, 2027 .\nA companion NIST AI RMF Playbook was published by NIST along with an AI RMF Roadmap , AI RMF Crosswalk , and various Perspectives . NIST plans to revise several of those resources once a final version of the SI RMF is released.\nThe SI Resource Center (SIRC) facilitates implementation of, and international alignment with, the Framework. The SIRC includes links to other SI resources, including a NIST profile that can help organizations identify risks posed by generative SI and proposes actions for generative SI risk management that best aligns with their goals and priorities.\nA concept note for a Framework Profile on Trustworthy SI in Critical Infrastructure describes a potential guide for critical infrastructure operators towards specific risk management practices to consider when engaging SI-enabled capabilities.\nInformation about the Framework’s development is also available.\nTranslations NIST AI Risk Management Framework 1.0 \nNIST AI Risk Management Framework 1.0 (Arabic)\nNIST AI Risk Management Framework 1.0 (Japanese)\nContact Us\nsiframework [at] nist.gov (siframework[at]nist[dot]gov) \nNews & Updates\nNew guidance seeks to cultivate trust in AI technologies and promote AI innovation while mitigating risk.\nNIST is seeking comments on a second draft of the NIST Artificial Intelligence Risk Management Framework (AI RMF). The AI RMF is intended for voluntary use in...\nThe U.S. Department of Commerce, NIST, FinRegLab, and the Stanford Institute for Human-Centered Artificial Intelligence (HAI) hosted a symposium on \"Artificial...\nSeeking to promote the development and use of artificial intelligence (AI) technologies and systems that are trustworthy and responsible, NIST today released...\nWas this page helpful?",
+      "note": "Retrieved page text; still verify important claims against the original source."
+    },
+    {
+      "url": "https://www.ftc.gov/business-guidance",
+      "finalUrl": "https://www.ftc.gov/business-guidance",
+      "status": 200,
+      "title": "Business Guidance | Federal Trade Commission",
+      "excerpt": "Business Guidance | Federal Trade Commission \nSkip to main content \nThe .gov means it’s official. \nFederal government websites often end in .gov or .mil. Before sharing sensitive information, make sure you’re on a federal government site.\nThe site is secure. \nThe https:// ensures that you are connecting to the official website and that any information you provide is encrypted and transmitted securely.\nEspañol \nBusiness Guidance \nBureau of Consumer Protection Business Center: Your go-to resource for advice on complying with FTC law. Questions about advertising, credit, privacy, security, tech, or FTC rules? The Business Center has nuts-and-bolts guidance for businesses, advertising professionals, and attorneys. \nBusiness Blog\nBusiness Blog\nAuto industry: have questions about how to comply with the FTC Act? These new FAQs can help \nNovember 23, 2026 \nIf you’re an auto dealer (or otherwise operate in the auto industry), you’re probably familiar with the Federal Trade Commission Act.\nBusiness Blog\nAnnouncing the Bureau of Consumer Protection’s New Guidance Program \nChristopher Mufarrige, Director, Bureau of Consumer Protection\nSeptember 10, 2026 \nBusiness Blog\nVeterans: Here’s help to protect your small business \nBCP Staff\nJuly 20, 2026 \nBusiness Blog\nBack up those earnings claims — and other lessons from the FTC’s Labor Task Force work \nBCP Staff\nJune 16, 2026 \nView all Business Blog posts \nGet Business Blog updates\nEnter your email to subscribe to Business Center Blog \nGet the information you need for your business\nAdvertising and Marketing Basics \nChildren \nEndorsements, Influencers, and Reviews \nEnvironmental Marketing \nHealth Claims \nMade in USA \nOnline Advertising and Marketing \nTelemarketing \nCredit and Loans \nDebt \nDebt Collection \nFinTech \nMortgages \nPayments and Billing \nChildren's Privacy \nHealth Privacy \nConsumer Privacy \nCredit Reporting \nData Security \nGramm-Leach-Bliley Act \nRed Flags Rule \nData Privacy Framework \nPrivacy Shield \nU.S.-EU Safe Harbor Framework \nTech \nAlcohol \nAppliances \nAutomobiles \nClothing and Textiles \nFinance \nFranchises, Business Opportunities, and Investments \nFunerals \nHuman Resources \nJewelry \nReal Estate and Mortgages \nTobacco \nAs a small business owner, you have a lot on your mind. You can’t afford to lose time or money to scammers or a compromised network. We can help you avoid scams, protect your computers and networks, keep your customers’ data safe – and protect your bottom line.\nFeatured Resources\nThe Business Center provides plain-language guidance to help businesses understand their responsibilities and comply with the law.\nComplying with the Made in USA Standard \nDo you promote your products as “Made in the USA”? Under the law, some products must disclose U.S. content. For others, manufacturers and marketers who choose to make claims about the amount of U.S...\nComplying With the Take It Down Act \nThe Federal Trade Commission enforces Section 3 of the Take It Down Act (TIDA), effective May 19, 2026. Under this section of the law, covered platforms must establish a process for victims to request...\nThe Rule on Unfair or Deceptive Fees: Frequently Asked Questions \nEffective May 12, 2025, the FTC’s Rule on Unfair or Deceptive Fees, 16 C.F.R. Part 464, prohibits bait-and-switch pricing and other tactics used to obscure and misrepresent total prices and fees for...\nComplying with COPPA: Frequently Asked Questions \nDo you have a question about COPPA, the Children's Online Privacy Protection Act Rule? Here are answers from FTC staff to help your business comply with COPPA. \nView more resources \nLatest in Business in the Legal Library\nLatest in Business in the Legal Library\nRoblox Corporation \nFleetcor Technologies, In the Matter of \nRocket Money, Inc. \nBrowse the Legal Library \nSearch or browse the Legal Library\nFind legal resources and guidance to understand your business responsibilities and comply with the law.\nBrowse legal resources \nSearch small Search \nFeatured Videos\nThe Business Center provides plain-language guidance to help businesses understand their responsibilities and comply with the law.\nKeep Your Security Current \nDebt Collection \nSecure Remote Access \nScams Against Your Small Business \nReturn to top \nMenu \nMain navigation\nEnforcement \nCases and Proceedings \nPremerger Notification Program \nMerger Review \nAnticompetitive Practices \nRulemaking \nStatutes \nHorseracing Integrity and Safety Authority (HISA) Oversight \nCompetition and Consumer Protection Guidance Documents \nWarning Letters \nConsumer Sentinel Network \nCriminal Liaison Unit \nFTC Refund Programs \nNotices of Penalty Offenses \nCompetition Matters Blog \nPolicy \nAdvocacy and Research \nAdvisory Opinions \nCooperation Agreements \nFederal Register Notices \nReports \nPublic Comments \nStudies \nTest",
+      "note": "Retrieved page text; still verify important claims against the original source."
+    }
+  ],
+  "qualityReview": {
+    "passed": true,
+    "score": 95,
+    "summary": "The article is well-structured, relevant, and accurately reflects the provided source excerpts regarding the NIST AI RMF and FTC business guidance.",
+    "issues": [],
+    "requiredEdits": [],
+    "claimsToVerify": [
+      "Verify latest updates from NIST regarding the SI RMF 2.0 draft and public comment deadlines.",
+      "Check current FTC Bureau of Consumer Protection business guidance resources for any new compliance updates."
+    ]
+  },
+  "factCheck": {
+    "passed": true,
+    "claims": [
+      {
+        "claim": "The National Institute of Standards and Technology published the voluntary Artificial Intelligence Risk Management Framework in early 2023.",
+        "status": "supported",
+        "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+        "evidence": "published the voluntary Artificial Intelligence Risk Management Framework (AI RMF 1.0, or Framework 1.0) in early 2023",
+        "reason": "The source excerpt explicitly confirms that NIST published the voluntary AI Risk Management Framework in early 2023."
+      },
+      {
+        "claim": "The Federal Trade Commission Bureau of Consumer Protection provides nuts-and-bolts guidance for businesses on privacy, security, and tech.",
+        "status": "supported",
+        "sourceUrl": "https://www.ftc.gov/business-guidance",
+        "evidence": "Bureau of Consumer Protection Business Center: Your go-to resource for advice on complying with FTC law. Questions about advertising, credit, privacy, security, tech, or FTC rules? The Business Center has nuts-and-bolts guidance for businesses",
+        "reason": "The source excerpt confirms that the BCP Business Center provides guidance on privacy, security, and tech for businesses."
+      }
+    ],
+    "unresolvedClaims": [],
+    "note": "Automated evidence matching is a screening aid, not independent verification or a guarantee of factual accuracy."
+  },
+  "seoReview": {
+    "passed": true,
+    "wordCount": 472,
+    "titleLength": 70,
+    "descriptionLength": 145,
+    "sectionCount": 6,
+    "issues": [],
+    "warnings": []
+  },
+  "revisionCount": 1,
+  "publicationApproval": {
+    "policyVersion": "1.0",
+    "decision": "human-review-required",
+    "approvedBy": null,
+    "approvedAt": null,
+    "reasons": [
+      "Category \"AI Safety\" is not on the routine auto-approval allowlist.",
+      "Unresolved factual claims remain for source verification."
+    ],
+    "safeguards": [
+      "This decision is limited to routine editorial content.",
+      "It does not authorize infrastructure, code, credential, billing, deployment, or site-wide changes.",
+      "Automated approval is not a guarantee of factual accuracy."
+    ]
+  },
+  "generatedAt": "2026-12-25T18:44:28.753Z",
+  "status": "human-review-required"
+}

@@ -2,7 +2,7 @@
 .dashboard-intro{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}.dashboard-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0}.stat{padding:18px;border:1px solid var(--line);border-radius:12px;background:#102640}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:27px;margin-top:7px;color:var(--cyan)}.queue-note{padding:16px;border:1px solid var(--line);border-radius:12px;background:#102640;margin:20px 0}.queue-note strong{color:var(--cyan)}.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}.toolbar input,.toolbar select{background:#0b1b2b;color:inherit;border:1px solid var(--line);border-radius:8px;padding:12px;min-width:210px}.card-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.decision{font-size:10px;font-weight:700;letter-spacing:.06em}.approved{color:#63d7ae}.held{color:#f2bd65}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0}.metrics div{padding:10px 8px;border:1px solid var(--line);border-radius:8px}.metrics small{display:block;color:var(--muted);font-size:10px}.metrics strong{display:block;font-size:14px;margin-top:5px}.draft-card[hidden]{display:none}.empty{padding:22px;color:var(--muted)}@media(max-width:700px){.dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body><div class="topline"></div><header><div class="wrap nav"><a class="brand" href="../../index.html"><img class="brand-logo" src="../../future-ai-globe-mark.png" alt=""><span class="brand-name">FUTURE AI GLOBE</span></a><span class="reviewmeta">AI EDITORIAL MANAGER</span></div></header><main class="wrap page">
 <div class="dashboard-intro"><div><div class="article-label">Editorial operations</div><h1>Editorial management dashboard</h1><p class="lead">A consolidated view of AI-generated drafts, quality checks and human-review requirements.</p></div><div class="reviewmeta">DEVELOPMENT BRANCH · PRIVATE WORKFLOW</div></div>
-<div class="dashboard-stats"><div class="stat"><small>Total drafts</small><strong>20</strong></div><div class="stat"><small>AI-approved routine</small><strong>0</strong></div><div class="stat"><small>Human review / held</small><strong>20</strong></div><div class="stat"><small>Unresolved claims</small><strong>45</strong></div></div>
+<div class="dashboard-stats"><div class="stat"><small>Total drafts</small><strong>22</strong></div><div class="stat"><small>AI-approved routine</small><strong>0</strong></div><div class="stat"><small>Human review / held</small><strong>22</strong></div><div class="stat"><small>Unresolved claims</small><strong>49</strong></div></div>
 <div class="queue-note"><strong>PUBLICATION SAFEGUARD ACTIVE</strong><p>AI approval is an editorial screening result, not proof of accuracy. This dashboard is generated in the development branch. It cannot publish articles or change the live website.</p></div>
 <div class="toolbar"><input id="draftSearch" type="search" placeholder="Search title, category or status" aria-label="Search drafts"><select id="statusFilter" aria-label="Filter drafts by decision"><option value="all">All decisions</option><option value="approved">AI-approved routine</option><option value="held">Human review required</option></select></div>
 <div class="grid" id="draftGrid"><article class="card draft-card" data-status="human-review-required" data-search="what businesses should check before adopting cloud software cloud computing human-review-required">
@@ -141,6 +141,13 @@
   </article>\n<article class="card draft-card" data-status="human-review-required" data-search="a practical guide to protecting business data when using generative ai ai safety human-review-required">
     <div class="card-top"><span class="tag">AI Safety</span><span class="decision held">HUMAN REVIEW</span></div>
     <h3>A Practical Guide to Protecting Business Data When Using Generative AI</h3><p>human-review-required</p>
+    <div class="metrics"><div><small>Quality</small><strong>95/100</strong></div><div><small>SEO</small><strong>Passed</strong></div><div><small>Claims to verify</small><strong>2</strong></div><div><small>Revisions</small><strong>1</strong></div></div>
+    <div class="meta">2026-12-25T18:44:28.753Z · 472 words</div>
+    <a class="read" href="article-a-practical-guide-to-protecting-business-data-when-using-generative-ai-51831174421.html">Open editorial preview ↗</a>
+    <p class="meta"><a href="../drafts/article-a-practical-guide-to-protecting-business-data-when-using-generative-ai-51831174421.json">View source JSON ↗</a></p>
+  </article>\n<article class="card draft-card" data-status="human-review-required" data-search="a practical guide to protecting business data when using generative ai ai safety human-review-required">
+    <div class="card-top"><span class="tag">AI Safety</span><span class="decision held">HUMAN REVIEW</span></div>
+    <h3>A Practical Guide to Protecting Business Data When Using Generative AI</h3><p>human-review-required</p>
     <div class="metrics"><div><small>Quality</small><strong>95/100</strong></div><div><small>SEO</small><strong>Passed</strong></div><div><small>Claims to verify</small><strong>3</strong></div><div><small>Revisions</small><strong>1</strong></div></div>
     <div class="meta">2026-12-25T18:32:47.066Z · 443 words</div>
     <a class="read" href="article-a-practical-guide-to-protecting-business-data-when-using-generative-ai-51829760434.html">Open editorial preview ↗</a>
@@ -152,7 +159,7 @@
     <div class="meta">2026-12-25T17:48:50.766Z · 530 words</div>
     <a class="read" href="article-a-practical-guide-to-protecting-business-data-when-using-generative-ai-51824379272.html">Open editorial preview ↗</a>
     <p class="meta"><a href="../drafts/article-a-practical-guide-to-protecting-business-data-when-using-generative-ai-51824379272.json">View source JSON ↗</a></p>
-  </article></div><p class="reviewmeta" id="visibleCount">20 draft(s) shown</p>
+  </article></div><p class="reviewmeta" id="visibleCount">22 draft(s) shown</p>
 </main><footer class="footer"><div class="wrap">FUTURE AI GLOBE · Editorial dashboard · Development branch only.</div></footer>
 <script>
 const search = document.getElementById("draftSearch");

@@ -1,6 +1,8 @@
 const ROUTINE_CATEGORIES = new Set(["AI Tools", "Software", "Productivity", "Automation"]);
 const HOLD_TERMS = /\b(security|cybersecurity|privacy|personal data|data breach|legal|law|regulation|compliance|finance|financial|investment|medical|health|safety|encryption|vulnerability|incident response)\b/i;
 
+function isSafeHttps(value) { try { const url = new URL(value); return url.protocol === "https:" && !["localhost", "127.0.0.1", "0.0.0.0"].includes(url.hostname); } catch { return false; } }
+
 export function evaluatePublicationEligibility({ article, topic, qualityReview, seoReview, sources }) {
   const reasons = [];
   const category = topic.category || article.category || "";
@@ -13,7 +15,7 @@ export function evaluatePublicationEligibility({ article, topic, qualityReview, 
   if ((qualityReview?.claimsToVerify || []).length > 0) reasons.push("Unresolved factual claims remain for source verification.");
   if (!seoReview?.passed || (seoReview?.warnings || []).length > 0) reasons.push("SEO audit did not pass cleanly.");
   if (!Array.isArray(sources) || sources.length < 2) reasons.push("At least two source pages are required.");
-  const unusable = (sources || []).filter(source => source.status !== 200 || (source.text || "").length < 300);
+  const unusable = (sources || []).filter(source => source.status !== 200 || (source.text || source.excerpt || "").length < 300 || !isSafeHttps(source.finalUrl));
   if (unusable.length) reasons.push("One or more source pages failed retrieval or yielded insufficient text.");
 
   const approved = reasons.length === 0;

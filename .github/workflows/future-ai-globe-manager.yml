@@ -34,6 +34,7 @@ jobs:
           node --check scripts/ai-manager/research.mjs
           node --check scripts/ai-manager/quality.mjs
           node --check scripts/ai-manager/fact-check.mjs
+          node --check scripts/ai-manager/revise.mjs
           node --check scripts/ai-manager/seo.mjs
           node --check scripts/ai-manager/approval.mjs
           node --check scripts/ai-manager/publish-article.mjs

@@ -4,6 +4,7 @@ import { generateArticle } from "./provider.mjs";
 import { researchSources } from "./research.mjs";
 import { reviewDraft } from "./quality.mjs";
 import { verifyClaims } from "./fact-check.mjs";
+import { reviseArticle } from "./revise.mjs";
 import { auditArticleSeo } from "./seo.mjs";
 import { evaluatePublicationEligibility } from "./approval.mjs";
 
@@ -107,18 +108,31 @@ if (article.sections.some(section => !plain(section.heading) || !Array.isArray(s
   throw new Error("One or more article sections are incomplete. No draft was written.");
 }
 
-console.log("Quality Agent: reviewing article against retrieved evidence...");
-const qualityReview = await reviewDraft(article, sources);
-console.log("Fact Verification Agent: matching material claims to retrieved evidence...");
-const factCheck = await verifyClaims(article, sources);
-qualityReview.claimsToVerify = [...new Set([...(qualityReview.claimsToVerify || []), ...factCheck.unresolvedClaims])];
-console.log(`Fact verification: ${factCheck.claims.length} claims checked; ${factCheck.unresolvedClaims.length} unresolved.`);
-console.log("SEO Agent: checking metadata, structure, headings, slug, and length...");
 const slug = topic.topic.toLowerCase().normalize("NFKD")
   .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70);
 const safeSlug = `article-${slug}`;
-const seoReview = auditArticleSeo(article, safeSlug);
-if (!seoReview.passed) console.warn("SEO checks need attention:", seoReview.issues.join(" | "));
+let qualityReview;
+let factCheck;
+let seoReview;
+let revisionCount = 0;
+
+for (let pass = 0; pass < 2; pass++) {
+  console.log(`Editorial review pass ${pass + 1}/2...`);
+  qualityReview = await reviewDraft(article, sources);
+  factCheck = await verifyClaims(article, sources);
+  qualityReview.claimsToVerify = [...new Set([...(qualityReview.claimsToVerify || []), ...factCheck.unresolvedClaims])];
+  seoReview = auditArticleSeo(article, safeSlug);
+
+  const needsRevision = !qualityReview.passed || qualityReview.score < 90 ||
+    qualityReview.requiredEdits.length > 0 || qualityReview.claimsToVerify.length > 0 ||
+    !seoReview.passed || seoReview.warnings.length > 0;
+  if (!needsRevision || pass === 1) break;
+
+  console.log("Revision Agent: attempting one evidence-constrained correction...");
+  article = await reviseArticle(article, { qualityReview, factCheck, seoReview, sources });
+  revisionCount++;
+}
+
 const publicationApproval = evaluatePublicationEligibility({ article, topic, qualityReview, seoReview, sources });
 const outputDir = path.join(root, "AI-MANAGER/drafts");
 await fs.mkdir(outputDir, { recursive: true });
@@ -132,6 +146,7 @@ await fs.writeFile(outPath, JSON.stringify({
   qualityReview,
   factCheck,
   seoReview,
+  revisionCount,
   publicationApproval,
   generatedAt: new Date().toISOString(),
   status: publicationApproval.decision

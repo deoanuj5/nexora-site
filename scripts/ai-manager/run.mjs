@@ -88,7 +88,8 @@ const slug = topic.topic.toLowerCase().normalize("NFKD")
 const safeSlug = `article-${slug}`;
 const outputDir = path.join(root, "AI-MANAGER/drafts");
 await fs.mkdir(outputDir, { recursive: true });
-const outPath = path.join(outputDir, `${safeSlug}.json`);
+const runSuffix = process.env.GITHUB_RUN_ID || new Date().toISOString().replace(/[:.]/g, "-");
+const outPath = path.join(outputDir, `${safeSlug}-${runSuffix}.json`);
 await fs.writeFile(outPath, JSON.stringify({
   ...article,
   slug: safeSlug,

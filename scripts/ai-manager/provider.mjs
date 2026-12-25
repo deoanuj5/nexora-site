@@ -31,7 +31,26 @@ async function gemini(prompt) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { responseMimeType: "application/json" }
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              title: { type: "STRING" },
+              description: { type: "STRING" },
+              lead: { type: "STRING" },
+              sections: { type: "ARRAY", items: { type: "OBJECT", properties: {
+                heading: { type: "STRING" },
+                paragraphs: { type: "ARRAY", items: { type: "STRING" } }
+              }, required: ["heading", "paragraphs"] } },
+              takeaway: { type: "STRING" },
+              editorialNote: { type: "STRING" },
+              verificationChecklist: { type: "ARRAY", items: { type: "STRING" } }
+            },
+            required: ["title", "description", "lead", "sections", "takeaway", "editorialNote", "verificationChecklist"]
+          },
+          maxOutputTokens: 8192
+        }
       })
     });
     if (response.ok) break;

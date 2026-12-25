@@ -1,0 +1,136 @@
+{
+  "title": "Building a Practical Cybersecurity Routine for Small Teams",
+  "description": "Discover how small teams can implement a practical, effective cybersecurity routine using core guidance from official cybersecurity frameworks.",
+  "lead": "Small teams often lack dedicated IT security staff, making lightweight and structured security routines essential for protecting networks, customer data, and bottom lines.",
+  "sections": [
+    {
+      "heading": "Prioritize Core Authentication Standards",
+      "paragraphs": [
+        "Authentication is the first line of defense for any business network. Official guidelines advise organizations to implement strong passwords and deploy multifactor authentication across all employee accounts.",
+        "Pairing these controls with a reliable password manager eliminates the friction of remembering complex credentials, drastically reducing the success rate of credential-stuffing attacks."
+      ]
+    },
+    {
+      "heading": "Maintain and Update Software Regularly",
+      "paragraphs": [
+        "Unpatched software presents an easy entry point for malicious actors looking to exploit software vulnerabilities. Small teams must establish a routine cadence for applying security patches promptly.",
+        "Prioritizing software updates based on active risk ensures that critical operating systems and browser extensions are hardened against fast-moving threats."
+      ]
+    },
+    {
+      "heading": "Back Up Data Consistently",
+      "paragraphs": [
+        "Data loss can cripple a small business overnight due to hardware failure, ransomware, or human error. Regular, automated backups safeguard critical company files.",
+        "To maximize protection, teams should maintain offsite or offline backup copies and periodically test restoration processes to ensure data can be recovered swiftly during a disruption."
+      ]
+    },
+    {
+      "heading": "Defend Against Phishing and Social Engineering",
+      "paragraphs": [
+        "Phishing scams continue to accelerate as automated tools help attackers craft more convincing deceptive messages. Small teams need clear protocols on how to spot and report suspicious emails.",
+        "Fostering an open culture where staff can report accidental clicks without fear allows leadership to isolate compromised accounts before damage spreads."
+      ]
+    },
+    {
+      "heading": "Implement Basic System Logging and Encryption",
+      "paragraphs": [
+        "Visibility into network activity is crucial for identifying unauthorized access early. Enabling system logging helps teams review events when unexpected behaviors occur.",
+        "Additionally, encrypting sensitive data both at rest and in transit ensures that even if a device is intercepted, the underlying information remains unreadable."
+      ]
+    },
+    {
+      "heading": "Prepare an Incident Response Plan",
+      "paragraphs": [
+        "Having a documented incident response plan prevents panic when disruptions happen. Small teams should outline clear steps on who to contact, how to contain threats, and when to report incidents to authorities.",
+        "Practicing this plan through brief tabletop discussions ensures team members understand their roles during an actual security event."
+      ]
+    }
+  ],
+  "takeaway": "Establish a lightweight routine focusing on MFA, prompt software patching, data backups, and employee phishing awareness to protect small team operations.",
+  "editorialNote": "Cyber threats and compliance standards evolve constantly; teams should routinely review official resources like CISA and FTC guidance to adapt their security routines.",
+  "verificationChecklist": [
+    "Verify if all team members have multifactor authentication enabled on primary accounts.",
+    "Confirm that automated data backups are running and successfully tested.",
+    "Check that an incident response contact list is readily available to all staff."
+  ],
+  "slug": "article-how-small-teams-can-build-a-useful-cybersecurity-routine",
+  "category": "Cybersecurity",
+  "sources": [
+    {
+      "url": "https://www.cisa.gov/secure-our-world",
+      "finalUrl": "https://www.cisa.gov/cybersecurity-awareness-month",
+      "status": 200,
+      "title": "Cybersecurity Awareness Month | CISA",
+      "excerpt": "Cybersecurity Awareness Month | CISA \nSkip to main content \nOfficial websites use .gov \nA .gov website belongs to an official government organization in the United States.\nSecure .gov websites use HTTPS \nA lock ( ) or https:// means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites.\nSearch\nMenu \nShare: \nOpens in a new window\nOpens in a new window\nOpens in a new window\nCybersecurity Awareness Month\nSecuring the Next 250\nOctober is Cybersecurity Awareness Month! \nCyber threats are getting faster and smarter. New and evolving technology, such as Super Intelligence is accelerating the rate at which hackers can find and take advantage of weak spots in our computer software and systems. That puts our country and economy at risk. \nBut we can fight back. We encourage everyone to explore the tips and resources on this page. \nEveryone should take these 4 core steps Avoid and report phishing scams. \nUse strong passwords. \nUse multifactor authentication and a password manager. \nUpdate software. \nOrganizations of all sizes can take additional steps Use logging on your systems \nBack up data \nEncrypt data \nGet a .gov domain if eligible \nReport cyber incidents to CISA\nHave an incident response plan and use it\nBe prepared for system disruptions\nAnd for those who own or operate critical infrastructure, we invite you to join us in practicing the 3Rs of Cybersecurity: Reduce, Replace, Recover :\nReduce attack surfaces \nReplace end-of-support devices \nRecover quickly to sustain operations \nYou can help reduce the risk of cyberattacks and keep our nation safer by taking advantage of CISA’s no-cost cyber hygiene services .\nCyber Careers Week\nCybersecurity Career Week: October 19 - 24, 2026 \nExplore. Inspire. Connect.\nCybersecurity needs more than technical experts; it needs innovators, communicators, educators, leaders, analysts, designers, problem-solvers, and so much more. \nCyber Careers Week\nCybersecurity Awareness Month 2026 Toolkit\nCISA has resources and messaging for organizations to use to build their own campaigns. Find graphics, presentations and more to support your Cybersecurity Awareness Month efforts.\nDownload the Toolkit\nSecure Your Organization\nThis Cybersecurity Awareness Month, commit to having better cybersecurity in your organization to protect customers, communities and critical infrastructure. \nSecure Your Business \nSecure State, Local, Tribal and Territorial Government \nSecure Critical Infrastructure \nSecure Your Business\nCritical infrastructure relies on small and medium business to supply, support, or even operate services we all rely on. Make sure your business is cyber secure so you don’t experience an incident that could impact critical services. \nSecure Your Business \nSecure State, Local, Tribal and Territorial Government\nSafeguard U.S. state, local, tribal and territorial government from online threats that can disrupt operations and endanger sensitive data. Help strengthen your community's digital defenses.\nSecure U.S. SLTT Government \nSecure Critical Infrastructure\nCritical Infrastructure owners and operators play a significant role in national security, a thriving economy, and public safety. Take steps today to secure the systems and networks that keep infrastructure running. \nSecure Critical Infrastructure \nHelping Individuals and Families Stay Secure Online\nDigital security isn't just for organizations. Every one of us should take 4 basic actions to ensure a minimum level of protection from online threats. \nDownload the Postcard\nCybersecurity Resources for Families \nStay Safe Online: Kids and Teens\nInternet Safety Checklist\nPuzzles for Kids\nExecutive Orders\nEnsuring a National Policy Framework for Artificial Intelligence – The White House \nPromoting Advanced Artificial Intelligence Innovation and Security – The White House \nUshering in the Next Frontier of Quantum Innovation – The White House \nUpdates\nKey Ways to Stay Secure Online: Cybersecurity Awareness Month 2026 \nCI Fortify \nBOD 26-04: Prioritizing Security Updates Based on Risk \nBOD 26-02: Mitigating Risk From End-of-Support Edge Devices \nLive and Recorded Events\nHow to Build a Career in Cybersecurity \nBuilding Resilience to Cyber Threats Driven by Evolving Technology Fireside Chat \nOT Under Attack: What CI Fortify Teaches Us About Rapid Recovery and Resilience \nUnderstanding BOD 26-04: Prioritizing Security Updates Based on Risk \nUnderstanding BOD 26-02: Securing End-of-Support Edge Devices",
+      "note": "Retrieved page text; still verify important claims against the original source."
+    },
+    {
+      "url": "https://www.ftc.gov/business-guidance",
+      "finalUrl": "https://www.ftc.gov/business-guidance",
+      "status": 200,
+      "title": "Business Guidance | Federal Trade Commission",
+      "excerpt": "Business Guidance | Federal Trade Commission \nSkip to main content \nThe .gov means it’s official. \nFederal government websites often end in .gov or .mil. Before sharing sensitive information, make sure you’re on a federal government site.\nThe site is secure. \nThe https:// ensures that you are connecting to the official website and that any information you provide is encrypted and transmitted securely.\nEspañol \nBusiness Guidance \nBureau of Consumer Protection Business Center: Your go-to resource for advice on complying with FTC law. Questions about advertising, credit, privacy, security, tech, or FTC rules? The Business Center has nuts-and-bolts guidance for businesses, advertising professionals, and attorneys. \nBusiness Blog\nBusiness Blog\nAuto industry: have questions about how to comply with the FTC Act? These new FAQs can help \nNovember 23, 2026 \nIf you’re an auto dealer (or otherwise operate in the auto industry), you’re probably familiar with the Federal Trade Commission Act.\nBusiness Blog\nAnnouncing the Bureau of Consumer Protection’s New Guidance Program \nChristopher Mufarrige, Director, Bureau of Consumer Protection\nSeptember 10, 2026 \nBusiness Blog\nVeterans: Here’s help to protect your small business \nBCP Staff\nJuly 20, 2026 \nBusiness Blog\nBack up those earnings claims — and other lessons from the FTC’s Labor Task Force work \nBCP Staff\nJune 16, 2026 \nView all Business Blog posts \nGet Business Blog updates\nEnter your email to subscribe to Business Center Blog \nGet the information you need for your business\nAdvertising and Marketing Basics \nChildren \nEndorsements, Influencers, and Reviews \nEnvironmental Marketing \nHealth Claims \nMade in USA \nOnline Advertising and Marketing \nTelemarketing \nCredit and Loans \nDebt \nDebt Collection \nFinTech \nMortgages \nPayments and Billing \nChildren's Privacy \nHealth Privacy \nConsumer Privacy \nCredit Reporting \nData Security \nGramm-Leach-Bliley Act \nRed Flags Rule \nData Privacy Framework \nPrivacy Shield \nU.S.-EU Safe Harbor Framework \nTech \nAlcohol \nAppliances \nAutomobiles \nClothing and Textiles \nFinance \nFranchises, Business Opportunities, and Investments \nFunerals \nHuman Resources \nJewelry \nReal Estate and Mortgages \nTobacco \nAs a small business owner, you have a lot on your mind. You can’t afford to lose time or money to scammers or a compromised network. We can help you avoid scams, protect your computers and networks, keep your customers’ data safe – and protect your bottom line.\nFeatured Resources\nThe Business Center provides plain-language guidance to help businesses understand their responsibilities and comply with the law.\nComplying with the Made in USA Standard \nDo you promote your products as “Made in the USA”? Under the law, some products must disclose U.S. content. For others, manufacturers and marketers who choose to make claims about the amount of U.S...\nComplying With the Take It Down Act \nThe Federal Trade Commission enforces Section 3 of the Take It Down Act (TIDA), effective May 19, 2026. Under this section of the law, covered platforms must establish a process for victims to request...\nThe Rule on Unfair or Deceptive Fees: Frequently Asked Questions \nEffective May 12, 2025, the FTC’s Rule on Unfair or Deceptive Fees, 16 C.F.R. Part 464, prohibits bait-and-switch pricing and other tactics used to obscure and misrepresent total prices and fees for...\nComplying with COPPA: Frequently Asked Questions \nDo you have a question about COPPA, the Children's Online Privacy Protection Act Rule? Here are answers from FTC staff to help your business comply with COPPA. \nView more resources \nLatest in Business in the Legal Library\nLatest in Business in the Legal Library\nRoblox Corporation \nFleetcor Technologies, In the Matter of \nRocket Money, Inc. \nBrowse the Legal Library \nSearch or browse the Legal Library\nFind legal resources and guidance to understand your business responsibilities and comply with the law.\nBrowse legal resources \nSearch small Search \nFeatured Videos\nThe Business Center provides plain-language guidance to help businesses understand their responsibilities and comply with the law.\nKeep Your Security Current \nDebt Collection \nSecure Remote Access \nScams Against Your Small Business \nReturn to top \nMenu \nMain navigation\nEnforcement \nCases and Proceedings \nPremerger Notification Program \nMerger Review \nAnticompetitive Practices \nRulemaking \nStatutes \nHorseracing Integrity and Safety Authority (HISA) Oversight \nCompetition and Consumer Protection Guidance Documents \nWarning Letters \nConsumer Sentinel Network \nCriminal Liaison Unit \nFTC Refund Programs \nNotices of Penalty Offenses \nCompetition Matters Blog \nPolicy \nAdvocacy and Research \nAdvisory Opinions \nCooperation Agreements \nFederal Register Notices \nReports \nPublic Comments \nStudies \nTestimony \n<a href",
+      "note": "Retrieved page text; still verify important claims against the original source."
+    }
+  ],
+  "qualityReview": {
+    "passed": true,
+    "score": 95,
+    "summary": "The article is well-structured, relevant, and accurately reflects cybersecurity best practices aligning with official guidance provided in the source material.",
+    "issues": [],
+    "requiredEdits": [],
+    "claimsToVerify": [
+      "Verify if all team members have multifactor authentication enabled on primary accounts.",
+      "Confirm that automated data backups are running and successfully tested.",
+      "Check that an incident response contact list is readily available to all staff."
+    ]
+  },
+  "factCheck": {
+    "passed": true,
+    "claims": [
+      {
+        "claim": "CISA outlines core steps including avoiding and reporting phishing scams, using strong passwords, using multifactor authentication and a password manager, and updating software.",
+        "status": "supported",
+        "sourceUrl": "https://www.cisa.gov/cybersecurity-awareness-month",
+        "evidence": "Everyone should take these 4 core steps Avoid and report phishing scams. \nUse strong passwords. \nUse multifactor authentication and a password manager. \nUpdate software.",
+        "reason": "The CISA excerpt explicitly lists these four core steps."
+      },
+      {
+        "claim": "CISA guidelines state that organizations of all sizes should use logging, back up data, encrypt data, report cyber incidents, and have an incident response plan.",
+        "status": "supported",
+        "sourceUrl": "https://www.cisa.gov/cybersecurity-awareness-month",
+        "evidence": "Organizations of all sizes can take additional steps Use logging on your systems \nBack up data \nEncrypt data \nGet a .gov domain if eligible \nReport cyber incidents to CISA\nHave an incident response plan and use it",
+        "reason": "The CISA text verifies that organizations of all sizes can take these additional measures."
+      }
+    ],
+    "unresolvedClaims": [],
+    "note": "Automated evidence matching is a screening aid, not independent verification or a guarantee of factual accuracy."
+  },
+  "seoReview": {
+    "passed": true,
+    "wordCount": 390,
+    "titleLength": 58,
+    "descriptionLength": 143,
+    "sectionCount": 6,
+    "issues": [],
+    "warnings": []
+  },
+  "publicationApproval": {
+    "policyVersion": "1.0",
+    "decision": "human-review-required",
+    "approvedBy": null,
+    "approvedAt": null,
+    "reasons": [
+      "Category \"Cybersecurity\" is not on the routine auto-approval allowlist.",
+      "Topic contains a sensitive or higher-impact subject that requires human review.",
+      "Unresolved factual claims remain for source verification."
+    ],
+    "safeguards": [
+      "This decision is limited to routine editorial content.",
+      "It does not authorize infrastructure, code, credential, billing, deployment, or site-wide changes.",
+      "Automated approval is not a guarantee of factual accuracy."
+    ]
+  },
+  "generatedAt": "2026-12-25T18:24:52.227Z",
+  "status": "human-review-required"
+}

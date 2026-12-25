@@ -4,6 +4,7 @@ import { generateArticle } from "./provider.mjs";
 import { researchSources } from "./research.mjs";
 import { reviewDraft } from "./quality.mjs";
 import { auditArticleSeo } from "./seo.mjs";
+import { evaluatePublicationEligibility } from "./approval.mjs";
 
 const root = process.cwd();
 const queuePath = path.join(root, "AI-MANAGER/topics.json");
@@ -93,6 +94,7 @@ const slug = topic.topic.toLowerCase().normalize("NFKD")
 const safeSlug = `article-${slug}`;
 const seoReview = auditArticleSeo(article, safeSlug);
 if (!seoReview.passed) console.warn("SEO checks need attention:", seoReview.issues.join(" | "));
+const publicationApproval = evaluatePublicationEligibility({ article, topic, qualityReview, seoReview, sources });
 const outputDir = path.join(root, "AI-MANAGER/drafts");
 await fs.mkdir(outputDir, { recursive: true });
 const runSuffix = process.env.GITHUB_RUN_ID || new Date().toISOString().replace(/[:.]/g, "-");
@@ -104,12 +106,12 @@ await fs.writeFile(outPath, JSON.stringify({
   sources: sources.map(({ url, finalUrl, status, title, note }) => ({ url, finalUrl, status, title, note })),
   qualityReview,
   seoReview,
+  publicationApproval,
   generatedAt: new Date().toISOString(),
-  status: qualityReview.passed && seoReview.passed
-    ? "ai-editorial-and-seo-checks-passed-awaiting-human-source-verification"
-    : "needs-editorial-or-seo-revision"
+  status: publicationApproval.decision
 }, null, 2) + "\n", { flag: "wx" });
 console.log(`Draft created: ${path.relative(root, outPath)}`);
 console.log(`AI editorial review: ${qualityReview.passed ? "PASSED" : "NEEDS REVISION"} (score ${qualityReview.score}/100)`);
 console.log(`SEO checks: ${seoReview.passed ? "PASSED" : "NEEDS ATTENTION"} (${seoReview.wordCount} words)`);
-console.log("Human source verification remains mandatory. No website files or production branch were changed.");
+console.log(`Publication decision: ${publicationApproval.decision}`);
+console.log("This is an editorial decision record only; no live publication or deployment is performed.");

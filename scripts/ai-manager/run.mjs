@@ -3,6 +3,7 @@ import path from "node:path";
 import { generateArticle } from "./provider.mjs";
 import { researchSources } from "./research.mjs";
 import { reviewDraft } from "./quality.mjs";
+import { auditArticleSeo } from "./seo.mjs";
 
 const root = process.cwd();
 const queuePath = path.join(root, "AI-MANAGER/topics.json");
@@ -86,9 +87,12 @@ if (article.sections.some(section => !plain(section.heading) || !Array.isArray(s
 
 console.log("Quality Agent: reviewing article against retrieved evidence...");
 const qualityReview = await reviewDraft(article, sources);
+console.log("SEO Agent: checking metadata, structure, headings, slug, and length...");
 const slug = topic.topic.toLowerCase().normalize("NFKD")
   .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70);
 const safeSlug = `article-${slug}`;
+const seoReview = auditArticleSeo(article, safeSlug);
+if (!seoReview.passed) console.warn("SEO checks need attention:", seoReview.issues.join(" | "));
 const outputDir = path.join(root, "AI-MANAGER/drafts");
 await fs.mkdir(outputDir, { recursive: true });
 const runSuffix = process.env.GITHUB_RUN_ID || new Date().toISOString().replace(/[:.]/g, "-");
@@ -99,11 +103,13 @@ await fs.writeFile(outPath, JSON.stringify({
   category: topic.category,
   sources: sources.map(({ url, finalUrl, status, title, note }) => ({ url, finalUrl, status, title, note })),
   qualityReview,
+  seoReview,
   generatedAt: new Date().toISOString(),
-  status: qualityReview.passed
-    ? "ai-editorial-review-passed-awaiting-human-source-verification"
-    : "needs-editorial-revision"
+  status: qualityReview.passed && seoReview.passed
+    ? "ai-editorial-and-seo-checks-passed-awaiting-human-source-verification"
+    : "needs-editorial-or-seo-revision"
 }, null, 2) + "\n", { flag: "wx" });
 console.log(`Draft created: ${path.relative(root, outPath)}`);
 console.log(`AI editorial review: ${qualityReview.passed ? "PASSED" : "NEEDS REVISION"} (score ${qualityReview.score}/100)`);
+console.log(`SEO checks: ${seoReview.passed ? "PASSED" : "NEEDS ATTENTION"} (${seoReview.wordCount} words)`);
 console.log("Human source verification remains mandatory. No website files or production branch were changed.");

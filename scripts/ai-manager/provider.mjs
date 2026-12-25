@@ -23,15 +23,26 @@ async function gemini(prompt) {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error("Missing GEMINI_API_KEY secret.");
   const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
-  const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: { responseMimeType: "application/json" }
-    })
-  });
-  if (!response.ok) throw new Error(`Gemini API error: ${response.status} ${await response.text()}`);
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
+  let response;
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { responseMimeType: "application/json" }
+      })
+    });
+    if (response.ok) break;
+    const body = await response.text();
+    if (![429, 500, 502, 503, 504].includes(response.status) || attempt === 4) {
+      throw new Error(`Gemini API error: ${response.status} ${body}`);
+    }
+    const delayMs = Math.min(12000, 1500 * (2 ** (attempt - 1)));
+    console.warn(`Gemini temporarily returned ${response.status}; retry ${attempt}/3 in ${delayMs}ms.`);
+    await new Promise(resolve => setTimeout(resolve, delayMs));
+  }
   const data = await response.json();
   const text = (data.candidates || []).flatMap(candidate => candidate.content?.parts || [])
     .map(part => part.text || "").join("\n");

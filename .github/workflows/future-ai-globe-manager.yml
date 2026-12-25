@@ -67,5 +67,16 @@ jobs:
             exit 0
           fi
           git commit -m "Create editorial draft and review preview"
-          git pull --rebase origin "$GITHUB_REF_NAME"
+          if ! git pull --rebase origin "$GITHUB_REF_NAME"; then
+            echo "A concurrent editorial run updated the preview index. Rebuilding previews on the latest branch."
+            git rebase --abort
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            node scripts/ai-manager/preview.mjs
+            git add AI-MANAGER/drafts/ AI-MANAGER/previews/
+            if git diff --cached --quiet; then
+              echo "No remaining generated changes after refresh."
+              exit 0
+            fi
+            git commit -m "Refresh editorial previews after branch synchronization"
+          fi
           git push

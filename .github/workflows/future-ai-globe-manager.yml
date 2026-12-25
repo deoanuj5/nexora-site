@@ -70,7 +70,7 @@ jobs:
           if ! git pull --rebase origin "$GITHUB_REF_NAME"; then
             echo "A concurrent editorial run updated the preview index. Rebuilding previews on the latest branch."
             git rebase --abort
-            git pull --rebase origin "$GITHUB_REF_NAME"
+            git reset --mixed "origin/$GITHUB_REF_NAME"
             node scripts/ai-manager/preview.mjs
             git add AI-MANAGER/drafts/ AI-MANAGER/previews/
             if git diff --cached --quiet; then

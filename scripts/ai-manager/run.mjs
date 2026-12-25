@@ -3,6 +3,7 @@ import path from "node:path";
 import { generateArticle } from "./provider.mjs";
 import { researchSources } from "./research.mjs";
 import { reviewDraft } from "./quality.mjs";
+import { verifyClaims } from "./fact-check.mjs";
 import { auditArticleSeo } from "./seo.mjs";
 import { evaluatePublicationEligibility } from "./approval.mjs";
 
@@ -108,6 +109,10 @@ if (article.sections.some(section => !plain(section.heading) || !Array.isArray(s
 
 console.log("Quality Agent: reviewing article against retrieved evidence...");
 const qualityReview = await reviewDraft(article, sources);
+console.log("Fact Verification Agent: matching material claims to retrieved evidence...");
+const factCheck = await verifyClaims(article, sources);
+qualityReview.claimsToVerify = [...new Set([...(qualityReview.claimsToVerify || []), ...factCheck.unresolvedClaims])];
+console.log(`Fact verification: ${factCheck.claims.length} claims checked; ${factCheck.unresolvedClaims.length} unresolved.`);
 console.log("SEO Agent: checking metadata, structure, headings, slug, and length...");
 const slug = topic.topic.toLowerCase().normalize("NFKD")
   .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70);
@@ -125,6 +130,7 @@ await fs.writeFile(outPath, JSON.stringify({
   category: topic.category,
   sources: sources.map(({ url, finalUrl, status, title, text, note }) => ({ url, finalUrl, status, title, excerpt: String(text || "").slice(0, 5000), note })),
   qualityReview,
+  factCheck,
   seoReview,
   publicationApproval,
   generatedAt: new Date().toISOString(),

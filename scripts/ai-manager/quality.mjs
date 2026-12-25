@@ -28,7 +28,18 @@ ${JSON.stringify(article)}
 RETRIEVED SOURCE EXCERPTS:
 ${JSON.stringify(sources)}
 `;
-  const raw = (await generateArticle(prompt)).trim()
+  const raw = (await generateArticle(prompt, {
+    type: "OBJECT",
+    properties: {
+      passed: { type: "BOOLEAN" },
+      score: { type: "INTEGER" },
+      summary: { type: "STRING" },
+      issues: { type: "ARRAY", items: { type: "STRING" } },
+      requiredEdits: { type: "ARRAY", items: { type: "STRING" } },
+      claimsToVerify: { type: "ARRAY", items: { type: "STRING" } }
+    },
+    required: ["passed", "score", "summary", "issues", "requiredEdits", "claimsToVerify"]
+  })).trim()
     .replace(/^```(?:json)?\s*/i, "")
     .replace(/\s*```$/, "");
   let review;

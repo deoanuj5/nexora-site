@@ -19,7 +19,7 @@ async function openAI(prompt) {
   return text;
 }
 
-async function gemini(prompt) {
+async function gemini(prompt, responseSchema) {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error("Missing GEMINI_API_KEY secret.");
   const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
@@ -33,7 +33,7 @@ async function gemini(prompt) {
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: {
           responseMimeType: "application/json",
-          responseSchema: {
+          responseSchema: responseSchema || {
             type: "OBJECT",
             properties: {
               title: { type: "STRING" },
@@ -69,8 +69,8 @@ async function gemini(prompt) {
   return text;
 }
 
-export async function generateArticle(prompt) {
+export async function generateArticle(prompt, responseSchema) {
   if (provider === "openai") return openAI(prompt);
-  if (provider === "gemini") return gemini(prompt);
+  if (provider === "gemini") return gemini(prompt, responseSchema);
   throw new Error(`Unsupported AI_PROVIDER "${provider}". Choose openai or gemini.`);
 }

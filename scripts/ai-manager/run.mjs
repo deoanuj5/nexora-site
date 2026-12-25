@@ -11,7 +11,10 @@ if (!Array.isArray(queue.topics) || queue.topics.length === 0) {
   throw new Error("AI-MANAGER/topics.json must contain at least one topic.");
 }
 
-const topic = queue.topics[0];
+const runNumber = Number(process.env.GITHUB_RUN_NUMBER || 1);
+const topicIndex = (runNumber - 1) % queue.topics.length;
+const topic = queue.topics[topicIndex];
+console.log(`Editorial queue: topic ${topicIndex + 1} of ${queue.topics.length} — ${topic.topic}`);
 if (!topic.topic || !topic.category || !Array.isArray(topic.sourceUrls) || topic.sourceUrls.length < 1) {
   throw new Error("Each topic needs topic, category, and at least one source URL.");
 }

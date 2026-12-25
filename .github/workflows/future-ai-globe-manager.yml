@@ -28,6 +28,17 @@ jobs:
         with:
           node-version: 24
 
+      - name: Check AI manager script syntax
+        run: |
+          node --check scripts/ai-manager/provider.mjs
+          node --check scripts/ai-manager/research.mjs
+          node --check scripts/ai-manager/quality.mjs
+          node --check scripts/ai-manager/seo.mjs
+          node --check scripts/ai-manager/approval.mjs
+          node --check scripts/ai-manager/publish-article.mjs
+          node --check scripts/ai-manager/preview.mjs
+          node --check scripts/ai-manager/run.mjs
+
       - name: Generate and validate one draft
         env:
           AI_PROVIDER: ${{ vars.AI_PROVIDER }}

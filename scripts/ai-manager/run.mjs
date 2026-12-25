@@ -1,0 +1,82 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import { generateArticle } from "./provider.mjs";
+
+const root = process.cwd();
+const queuePath = path.join(root, "AI-MANAGER/topics.json");
+const queue = JSON.parse(await fs.readFile(queuePath, "utf8"));
+if (!Array.isArray(queue.topics) || queue.topics.length === 0) {
+  throw new Error("AI-MANAGER/topics.json must contain at least one topic.");
+}
+
+const topic = queue.topics[0];
+if (!topic.topic || !topic.category || !Array.isArray(topic.sourceUrls) || topic.sourceUrls.length < 1) {
+  throw new Error("Each topic needs topic, category, and at least one source URL.");
+}
+for (const value of topic.sourceUrls) {
+  const url = new URL(value);
+  if (url.protocol !== "https:") throw new Error("Source URLs must use HTTPS.");
+}
+
+const prompt = `
+You are the research-first editorial writer for FUTURE AI GLOBE.
+Write one original, useful, non-promotional article using ONLY the evidence represented by the supplied source URLs and stable general knowledge.
+Do not claim to have opened or read a URL. If source contents are not supplied, do not attribute specific facts or quotations to those URLs; instead produce a cautious draft and include a source-verification checklist.
+Do not invent statistics, prices, dates, product features, quotations, studies, or citations.
+Avoid generic filler, keyword stuffing, repeated conclusions, and claims that the article guarantees outcomes.
+Return ONLY valid JSON with this shape:
+{
+ "title": "Specific, accurate title",
+ "description": "Meta description, 140-160 characters",
+ "lead": "A concise introduction",
+ "sections": [{"heading":"...", "paragraphs":["...","..."]}],
+ "takeaway": "A concise practical takeaway",
+ "editorialNote": "A short caveat where facts may change",
+ "verificationChecklist": ["..."]
+}
+Requirements:
+- Topic: ${topic.topic}
+- Category: ${topic.category}
+- Source URLs to verify: ${topic.sourceUrls.join(", ")}
+- 5 to 8 substantive sections; each section has 1 to 3 informative paragraphs.
+- Explain practical trade-offs and limitations.
+- No fabricated references. The verificationChecklist must clearly identify claims that need a human to verify against the listed sources.
+- Use plain, professional English for a general business and technology audience.
+`;
+
+const raw = await generateArticle(prompt);
+const cleaned = raw.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+let article;
+try { article = JSON.parse(cleaned); }
+catch { throw new Error("Model response was not valid JSON. No draft was written."); }
+
+const plain = value => typeof value === "string" && value.trim().length > 0;
+if (!plain(article.title) || !plain(article.description) || !plain(article.lead) ||
+    !Array.isArray(article.sections) || article.sections.length < 5 ||
+    !plain(article.takeaway) || !Array.isArray(article.verificationChecklist)) {
+  throw new Error("Draft failed required structure checks. No draft was written.");
+}
+if (article.description.length < 120 || article.description.length > 180) {
+  throw new Error("Meta description must be 120–180 characters. No draft was written.");
+}
+if (article.sections.some(section => !plain(section.heading) || !Array.isArray(section.paragraphs) ||
+    section.paragraphs.length === 0 || section.paragraphs.some(p => !plain(p)))) {
+  throw new Error("One or more article sections are incomplete. No draft was written.");
+}
+
+const slug = topic.topic.toLowerCase().normalize("NFKD")
+  .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70);
+const safeSlug = `article-${slug}`;
+const outputDir = path.join(root, "AI-MANAGER/drafts");
+await fs.mkdir(outputDir, { recursive: true });
+const outPath = path.join(outputDir, `${safeSlug}.json`);
+await fs.writeFile(outPath, JSON.stringify({
+  ...article,
+  slug: safeSlug,
+  category: topic.category,
+  sourceUrls: topic.sourceUrls,
+  generatedAt: new Date().toISOString(),
+  status: "draft-awaiting-human-source-verification"
+}, null, 2) + "\n", { flag: "wx" });
+console.log(`Draft created: ${path.relative(root, outPath)}`);
+console.log("Status: draft only; website files and production branch were not changed.");

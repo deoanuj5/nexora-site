@@ -4,18 +4,27 @@ This manager currently runs in **draft-only mode** on the `ai-manager-foundation
 
 ## Current workflow
 
-1. Selects the next topic from `AI-MANAGER/topics.json` using the GitHub Actions run number.
+1. Selects a topic from `AI-MANAGER/topics.json` using the GitHub Actions run number.
 2. Retrieves the HTTPS source pages listed for that topic.
 3. Generates one article draft using the configured Gemini or OpenAI provider.
-4. Runs an independent AI editorial review against the retrieved excerpts.
-5. Saves the structured JSON draft in `AI-MANAGER/drafts/`.
-6. Commits the draft to this development branch only.
+4. Runs an AI editorial review against retrieved excerpts.
+5. Runs basic on-page SEO and structure checks.
+6. Saves the structured JSON draft in `AI-MANAGER/drafts/`.
+7. Generates an HTML article preview and a review queue in `AI-MANAGER/previews/`.
+8. Commits the draft and preview files to this development branch only.
 
-## Schedule
+## How it runs
 
-- Daily at 03:30 UTC (09:00 India Standard Time).
-- Can also be started manually from GitHub → Actions → FUTURE AI GLOBE — Scheduled Draft Mode → Run workflow.
-- Draft-only workflow; it does not deploy or publish to the live Worker.
+- Automatically after relevant pushes to `ai-manager-foundation`.
+- Can also be started manually from GitHub → Actions → FUTURE AI GLOBE — Editorial Manager → Run workflow.
+- **No scheduled/daily run is currently configured.**
+- The workflow does not deploy or publish to the live Worker.
+
+## Review process
+
+Open `AI-MANAGER/previews/index.html` in the repository to browse the generated review queue. Open an article preview to inspect the rendered draft, source list, and verification checklist.
+
+Every draft requires human verification of factual claims, source relevance, originality, and suitability. An AI editorial score is not proof of accuracy, legal compliance, originality, or search-engine quality. The preview is a review aid, not a publication page. There is deliberately no publish action.
 
 ## Required GitHub configuration
 
@@ -29,10 +38,6 @@ Repository Actions secrets:
 
 Never put API keys in repository files, commits, workflow YAML, or article drafts.
 
-## Review status
-
-A draft can receive `ai-editorial-review-passed-awaiting-human-source-verification`. This means it passed automated structural and editorial checks only. It is not proof of factual accuracy, legal compliance, originality, or search-engine quality. A human must verify source claims before publication.
-
 ## Deliberate restrictions
 
 - No writes to the production branch.
@@ -43,8 +48,8 @@ A draft can receive `ai-editorial-review-passed-awaiting-human-source-verificati
 
 ## Next development milestones
 
-1. Add article-level SEO and internal-link checks.
-2. Add a human review queue and approval record.
-3. Generate a preview HTML file in the development branch.
-4. Add site-wide technical audits and monitoring reports.
-5. Only after explicit approval, design a controlled publishing hand-off to the existing Worker deployment process.
+1. Add deeper internal-link and technical SEO checks.
+2. Add explicit human approval records and editorial audit history.
+3. Add site-wide technical audits and monitoring reports.
+4. Confirm the existing Cloudflare Worker deployment method.
+5. Only after explicit approval, design a controlled publishing hand-off to that deployment process.

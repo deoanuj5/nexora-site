@@ -22,13 +22,14 @@ async function openAI(prompt) {
 async function gemini(prompt) {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error("Missing GEMINI_API_KEY secret.");
-  // Gemini API reported that gemini-2.5-flash is unavailable to new users;
-  // use the currently offered lightweight model unless explicitly overridden.
   const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: { responseMimeType: "application/json" }
+    })
   });
   if (!response.ok) throw new Error(`Gemini API error: ${response.status} ${await response.text()}`);
   const data = await response.json();

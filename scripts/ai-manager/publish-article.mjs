@@ -24,7 +24,9 @@ if ((draft.qualityReview?.claimsToVerify || []).length) errors.push("Unresolved 
 if (draft.seoReview?.passed !== true || (draft.seoReview?.warnings || []).length || (draft.seoReview?.issues || []).length) errors.push("SEO gate did not pass cleanly.");
 if (!Array.isArray(draft.sources) || draft.sources.length < 2) errors.push("At least two retrieved sources are required.");
 if ((draft.sources || []).some(source => source.status !== 200)) errors.push("One or more sources did not return HTTP 200.");
-if ((draft.sources || []).some(source => { try { return new URL(source.finalUrl).protocol !== "https:"; } catch { return true; } })) errors.push("A source URL is missing or is not HTTPS.");
+if ((draft.sources || []).some(source => typeof source.excerpt !== "string" || source.excerpt.length < 300)) errors.push("One or more sources lack a retained readable evidence excerpt.");
+if ((draft.sources || []).some(source => { try { const url = new URL(source.finalUrl); return url.protocol !== "https:" || ["localhost", "127.0.0.1", "0.0.0.0"].includes(url.hostname); } catch { return true; } })) errors.push("A source URL is missing or is not a permitted HTTPS URL.");
+if (new Set((draft.sources || []).map(source => source.finalUrl)).size !== (draft.sources || []).length) errors.push("Duplicate source URLs are not permitted.");
 if (!/^article-[a-z0-9-]{8,90}$/.test(draft.slug || "")) errors.push("Article slug is invalid.");
 if (!draft.title || !draft.description || !draft.lead || !Array.isArray(draft.sections) || draft.sections.length < 5) errors.push("Article structure is incomplete.");
 if (errors.length) {

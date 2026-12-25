@@ -4,7 +4,7 @@ import process from "node:process";
 
 const root = process.cwd();
 const input = process.env.DRAFT_FILE || "";
-if (!input || path.basename(input) !== input || !/^article-[a-z0-9-]+-\\d+\\.json$/.test(input)) {
+if (!input || path.basename(input) !== input || !/^article-[a-z0-9-]+-\d+\.json$/.test(input)) {
   throw new Error("DRAFT_FILE must be a draft filename from AI-MANAGER/drafts/ (no paths).");
 }
 const draftPath = path.join(root, "AI-MANAGER", "drafts", input);
@@ -34,11 +34,11 @@ const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 }[ch]));
 const sectionHtml = draft.sections.map(section =>
-  `<h2>${esc(section.heading)}</h2>\\n${section.paragraphs.map(p => `<p>${esc(p)}</p>`).join("\\n")}`
-).join("\\n");
+  `<h2>${esc(section.heading)}</h2>\n${section.paragraphs.map(p => `<p>${esc(p)}</p>`).join("\n")}`
+).join("\n");
 const sources = draft.sources.map(source =>
   `<li><a href="${esc(source.finalUrl)}" rel="noopener noreferrer">${esc(source.title || source.finalUrl)}</a></li>`
-).join("\\n");
+).join("\n");
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(draft.title)} | FUTURE AI GLOBE</title>
@@ -63,6 +63,6 @@ const manifest = {
   allowedProductionPath: `/${draft.slug}.html`,
   forbiddenChanges: ["index.html", "app.js", "styles.css", "robots.txt", "sitemap.xml", "Worker code/configuration", "DNS", "secrets", "deployment settings"]
 };
-await fs.writeFile(path.join(outputDir, `${draft.slug}.manifest.json`), JSON.stringify(manifest, null, 2) + "\\n", { flag: "wx" });
+await fs.writeFile(path.join(outputDir, `${draft.slug}.manifest.json`), JSON.stringify(manifest, null, 2) + "\n", { flag: "wx" });
 console.log(`Prepared article-only package: AI-MANAGER/publish-ready/${draft.slug}.html`);
 console.log("Package only. No live site files, production branch, Cloudflare Worker, or infrastructure were changed.");

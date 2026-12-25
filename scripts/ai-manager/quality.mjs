@@ -51,11 +51,25 @@ ${JSON.stringify(sources)}
     if (first < 0 || last <= first) throw new Error("Quality reviewer returned no JSON object.");
     review = JSON.parse(raw.slice(first, last + 1));
   }
+  // Normalize optional reviewer fields conservatively. Missing safety-critical
+  // fields still fail closed; absent lists become empty only after a valid verdict.
   if (typeof review.passed !== "boolean" || !Number.isInteger(review.score) ||
-      review.score < 0 || review.score > 100 || !Array.isArray(review.issues) ||
-      !Array.isArray(review.requiredEdits) || !Array.isArray(review.claimsToVerify)) {
-    throw new Error("Quality reviewer response failed schema validation.");
+      review.score < 0 || review.score > 100) {
+    console.error("Quality reviewer returned invalid verdict fields:", {
+      keys: Object.keys(review || {}),
+      passedType: typeof review?.passed,
+      scoreType: typeof review?.score,
+      score: review?.score
+    });
+    throw new Error("Quality reviewer response failed verdict validation.");
   }
+  for (const field of ["issues", "requiredEdits", "claimsToVerify"]) {
+    if (review[field] === undefined || review[field] === null) review[field] = [];
+    if (!Array.isArray(review[field]) || review[field].some(item => typeof item !== "string")) {
+      throw new Error(`Quality reviewer field "${field}" must be an array of strings.`);
+    }
+  }
+  if (typeof review.summary !== "string") review.summary = "Automated editorial review completed.";
   if (review.score < 80) review.passed = false;
   return review;
 }

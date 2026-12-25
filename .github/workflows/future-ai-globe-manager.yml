@@ -1,0 +1,40 @@
+name: FUTURE AI GLOBE — Editorial Manager (Draft Mode)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  create-editorial-draft:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out selected branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Generate and validate one draft
+        env:
+          AI_PROVIDER: ${{ vars.AI_PROVIDER }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: node scripts/ai-manager/run.mjs
+
+      - name: Commit draft to current branch
+        run: |
+          git config user.name "future-ai-globe-manager"
+          git config user.email "actions@users.noreply.github.com"
+          git add AI-MANAGER/drafts/
+          if git diff --cached --quiet; then
+            echo "No new draft to commit."
+            exit 0
+          fi
+          git commit -m "Create AI editorial draft"
+          git push

@@ -39,6 +39,9 @@ jobs:
           node --check scripts/ai-manager/preview.mjs
           node --check scripts/ai-manager/run.mjs
 
+      - name: Test editorial approval safeguards
+        run: node --test tests/ai-manager/*.test.mjs
+
       - name: Generate and validate one draft
         env:
           AI_PROVIDER: ${{ vars.AI_PROVIDER }}

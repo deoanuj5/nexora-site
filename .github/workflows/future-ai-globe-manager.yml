@@ -1,4 +1,4 @@
-name: FUTURE AI GLOBE — Editorial Manager (Scheduled Draft Mode)
+name: FUTURE AI GLOBE — Editorial Manager
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
       - ai-manager-foundation
     paths-ignore:
       - "AI-MANAGER/drafts/**"
+      - "AI-MANAGER/previews/**"
   workflow_dispatch:
 
 concurrency:
@@ -36,16 +37,18 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: node scripts/ai-manager/run.mjs
 
-      - name: Commit draft to current branch
+      - name: Generate review queue and HTML previews
+        run: node scripts/ai-manager/preview.mjs
+
+      - name: Commit draft and review materials to development branch
         run: |
           git config user.name "future-ai-globe-manager"
           git config user.email "actions@users.noreply.github.com"
-          git add AI-MANAGER/drafts/
+          git add AI-MANAGER/drafts/ AI-MANAGER/previews/
           if git diff --cached --quiet; then
-            echo "No new draft to commit."
+            echo "No new draft or preview to commit."
             exit 0
           fi
-          git commit -m "Create AI editorial draft"
-          # Rebase on the latest development branch to avoid non-fast-forward pushes.
+          git commit -m "Create editorial draft and review preview"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push

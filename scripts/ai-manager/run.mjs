@@ -24,12 +24,12 @@ Write one original, useful, non-promotional article using ONLY the evidence repr
 Do not claim to have opened or read a URL. If source contents are not supplied, do not attribute specific facts or quotations to those URLs; instead produce a cautious draft and include a source-verification checklist.
 Do not invent statistics, prices, dates, product features, quotations, studies, or citations.
 Avoid generic filler, keyword stuffing, repeated conclusions, and claims that the article guarantees outcomes.
-Return ONLY valid JSON with this shape:
+Return ONLY valid JSON, with no markdown fences or commentary, using this shape:
 {
  "title": "Specific, accurate title",
  "description": "Meta description, 140-160 characters",
  "lead": "A concise introduction",
- "sections": [{"heading":"...", "paragraphs":["...","..."]}],
+ "sections": [{"heading":"...","paragraphs":["...","..."]}],
  "takeaway": "A concise practical takeaway",
  "editorialNote": "A short caveat where facts may change",
  "verificationChecklist": ["..."]
@@ -47,8 +47,20 @@ Requirements:
 const raw = await generateArticle(prompt);
 const cleaned = raw.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
 let article;
-try { article = JSON.parse(cleaned); }
-catch { throw new Error("Model response was not valid JSON. No draft was written."); }
+try {
+  article = JSON.parse(cleaned);
+} catch {
+  const first = cleaned.indexOf("{");
+  const last = cleaned.lastIndexOf("}");
+  if (first < 0 || last <= first) {
+    throw new Error("Model response contained no JSON object. No draft was written.");
+  }
+  try {
+    article = JSON.parse(cleaned.slice(first, last + 1));
+  } catch {
+    throw new Error("Model response contained malformed JSON. No draft was written.");
+  }
+}
 
 const plain = value => typeof value === "string" && value.trim().length > 0;
 if (!plain(article.title) || !plain(article.description) || !plain(article.lead) ||

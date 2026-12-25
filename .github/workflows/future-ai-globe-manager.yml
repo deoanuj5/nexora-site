@@ -37,6 +37,7 @@ jobs:
           node --check scripts/ai-manager/revise.mjs
           node --check scripts/ai-manager/seo.mjs
           node --check scripts/ai-manager/approval.mjs
+          node --check scripts/ai-manager/publisher-policy.mjs
           node --check scripts/ai-manager/publish-article.mjs
           node --check scripts/ai-manager/preview.mjs
           node --check scripts/ai-manager/run.mjs

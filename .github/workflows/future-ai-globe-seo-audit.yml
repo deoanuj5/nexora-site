@@ -1,0 +1,34 @@
+name: FUTURE AI GLOBE — SEO Readiness Audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - ai-manager-foundation
+    paths:
+      - "scripts/ai-manager/seo-audit.mjs"
+      - ".github/workflows/future-ai-globe-seo-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out development branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Run static SEO and link audit
+        run: node scripts/ai-manager/seo-audit.mjs
+      - name: Upload audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: future-ai-globe-seo-readiness-audit
+          path: |
+            AI-MANAGER/audit-output/seo-audit.md
+            AI-MANAGER/audit-output/seo-audit.json
+          retention-days: 14

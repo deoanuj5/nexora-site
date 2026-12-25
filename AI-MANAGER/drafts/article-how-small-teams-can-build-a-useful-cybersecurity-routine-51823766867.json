@@ -1,0 +1,90 @@
+{
+  "title": "Building a Practical Cybersecurity Routine for Small Teams",
+  "description": "Learn how small teams can implement a practical cybersecurity routine, covering core safety steps, data backups, and risk management.",
+  "lead": "Small teams often lack dedicated security staff, making it crucial to establish a streamlined, repeatable cybersecurity routine that protects operations without overburdening daily workflows.",
+  "sections": [
+    {
+      "heading": "Focus on Core Individual Actions",
+      "paragraphs": [
+        "Establishing a baseline cybersecurity routine starts with foundational user habits. Every team member should be trained to recognize and report phishing scams promptly.",
+        "Additionally, enforcing the use of strong passwords, password managers, and multi-factor authentication (MFA) across all company accounts dramatically reduces the likelihood of unauthorized access."
+      ]
+    },
+    {
+      "heading": "Keep Software Updated and Patch Vulnerabilities",
+      "paragraphs": [
+        "Hackers frequently exploit known weaknesses in outdated software, operating systems, and network devices. Small teams must prioritize routine software updates to close these gaps.",
+        "Applying updates based on risk helps ensure that critical patches are deployed before automated threats can capitalize on unpatched vulnerabilities."
+      ]
+    },
+    {
+      "heading": "Implement Robust Data Backup Practices",
+      "paragraphs": [
+        "System disruptions and ransomware attacks can instantly paralyze a small business. Maintaining consistent, secure data backups provides a vital safety net.",
+        "Teams should verify that backups are isolated or encrypted properly so they cannot be compromised during an active security incident."
+      ]
+    },
+    {
+      "heading": "Deploy System Logging and Data Encryption",
+      "paragraphs": [
+        "Visibility into network activity is essential for catching unusual behavior early. Enabling system logging helps organizations monitor and record potential security events.",
+        "Combining logs with data encryption ensures that sensitive customer and corporate information remains unreadable even if physical devices or databases are accessed improperly."
+      ]
+    },
+    {
+      "heading": "Prepare an Incident Response Plan",
+      "paragraphs": [
+        "Having a documented incident response plan prevents panic when a breach or disruption occurs. Small teams should outline clear steps for containment and recovery.",
+        "Knowing who to contact—including reporting cyber incidents to relevant authorities like CISA—helps minimize downtime and limits long-term damage."
+      ]
+    }
+  ],
+  "takeaway": "Adopt core hygiene measures like multi-factor authentication, routine software updates, and reliable data backups to secure small team operations effectively.",
+  "editorialNote": "Cyber threats evolve rapidly alongside new technologies, meaning security routines must be reviewed and adapted continuously.",
+  "verificationChecklist": [
+    "Verify current CISA guidance on small business cybersecurity recommendations.",
+    "Check FTC resources for small business data security compliance requirements."
+  ],
+  "slug": "article-how-small-teams-can-build-a-useful-cybersecurity-routine",
+  "category": "Cybersecurity",
+  "sources": [
+    {
+      "url": "https://www.cisa.gov/secure-our-world",
+      "finalUrl": "https://www.cisa.gov/cybersecurity-awareness-month",
+      "status": 200,
+      "title": "Cybersecurity Awareness Month | CISA",
+      "note": "Retrieved page text; still verify important claims against the original source."
+    },
+    {
+      "url": "https://www.ftc.gov/business-guidance",
+      "finalUrl": "https://www.ftc.gov/business-guidance",
+      "status": 200,
+      "title": "Business Guidance | Federal Trade Commission",
+      "note": "Retrieved page text; still verify important claims against the original source."
+    }
+  ],
+  "qualityReview": {
+    "passed": true,
+    "score": 95,
+    "summary": "The article provides clear, practical cybersecurity guidance for small teams, aligning well with standard cyber hygiene principles and the referenced CISA and FTC guidelines.",
+    "issues": [],
+    "requiredEdits": [],
+    "claimsToVerify": [
+      "Verify current CISA guidance on small business cybersecurity recommendations.",
+      "Check FTC resources for small business data security compliance requirements."
+    ]
+  },
+  "seoReview": {
+    "passed": false,
+    "wordCount": 319,
+    "titleLength": 58,
+    "descriptionLength": 133,
+    "sectionCount": 5,
+    "issues": [
+      "Draft is too short for this editorial format; expand with useful, evidence-based detail."
+    ],
+    "warnings": []
+  },
+  "generatedAt": "2026-12-25T17:44:03.467Z",
+  "status": "needs-editorial-or-seo-revision"
+}

@@ -1,0 +1,46 @@
+name: FUTURE AI GLOBE — Article-only Publisher (Package Only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      draft_file:
+        description: "Draft JSON filename from AI-MANAGER/drafts (filename only)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: future-ai-globe-article-package
+  cancel-in-progress: false
+
+jobs:
+  build-article-package:
+    if: github.ref == 'refs/heads/ai-manager-foundation'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out development branch
+        uses: actions/checkout@v4
+        with:
+          ref: ai-manager-foundation
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Validate AI approval and build article-only package
+        env:
+          DRAFT_FILE: ${{ inputs.draft_file }}
+        run: node scripts/ai-manager/publish-article.mjs
+
+      - name: Upload article-only package
+        uses: actions/upload-artifact@v4
+        with:
+          name: future-ai-globe-article-package
+          path: |
+            AI-MANAGER/publish-ready/*.html
+            AI-MANAGER/publish-ready/*.manifest.json
+          if-no-files-found: error
+          retention-days: 7
